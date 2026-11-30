@@ -11,6 +11,9 @@ from sklearn.metrics import confusion_matrix # til beregning af confusion matrix
 from sklearn.preprocessing import OneHotEncoder # til one-hot encoding af kategoriske features
 
 
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+"FORÆLDET, KIG PÅ kNN_GridSearch.py"
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 
 # Indlæs heart-datasættet
 heart = pd.read_csv("heart.csv")

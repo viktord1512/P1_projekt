@@ -9,6 +9,10 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 import time
 
 
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+"FORÆLDET, KIG PÅ RF_RandomSearch.py"
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+
 # lav en timer der viser tiden det tager at køre koden
 start_time = time.time()
 
@@ -48,6 +52,9 @@ rf_model = RandomForestClassifier(
 )
 rf_model.fit(X_train, y_train)
 
+end_time = time.time()
+print(f"Tiden det tog at køre koden: {end_time - start_time:.2f} sekunder")
+
 # Forudsig på testdata
 y_pred = rf_model.predict(X_test)
 
@@ -71,5 +78,3 @@ print(classification_report(y_test, y_pred))
 # plt.show()
 
 # Koden der skal måles går her (hele scriptet)
-end_time = time.time()
-print(f"Tiden det tog at køre koden: {end_time - start_time:.2f} sekunder")

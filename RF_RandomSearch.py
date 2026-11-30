@@ -5,13 +5,16 @@ import matplotlib.pyplot as plt # til visualisering af diagrammer, plots og conf
 from sklearn import gaussian_process
 from sklearn.ensemble import RandomForestClassifier # til Random Forest-klassifikation
 from sklearn.experimental import enable_iterative_imputer
-from sklearn.impute import SimpleImputer, IterativeImputer, KNNImputer
+from sklearn.impute import SimpleImputer, IterativeImputer
 from sklearn.model_selection import train_test_split, RandomizedSearchCV # til opdeling af datasæt i trænings- og testdata
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder # til one-hot encoding og standardisering af features
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix # til evaluering af modelens præstation og beregning af confusion matrix
 import time
 
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+"FORÆLDET, KIG PÅ RF_RandomSearch_GridSearch.py"
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 
 # lav en timer der viser tiden det tager at køre koden
 start_time = time.time()
@@ -46,8 +49,8 @@ X_train, X_test, y_train, y_test = train_test_split(
 # Pipeline for Random Forest med StandardScaler og SimpleImputer
 Rf_pipe = Pipeline([
     #('imputer', SimpleImputer(strategy="median", add_indicator=True)),
-    ('imputer', IterativeImputer()),
-    ('rf', RandomForestClassifier())
+    ('imputer', None),
+    ('rf', None)
 ])
 
 params = [{
@@ -56,14 +59,20 @@ params = [{
         'rf__min_samples_split': list(range(2, 401, 1)),
         "rf__criterion": ["gini", "entropy"],
         "imputer": [SimpleImputer(strategy="median", add_indicator=True),
-                    IterativeImputer(random_state=43, initial_strategy="median", sample_posterior=True, add_indicator=True)]
+                    IterativeImputer(random_state=42, initial_strategy="median", sample_posterior=True, add_indicator=True)]
 }]
 
 # RandomizedSearchCV for at finde de bedste hyperparametre for Random Forest
 grid_search = RandomizedSearchCV(Rf_pipe, params, cv=5, scoring='accuracy', n_jobs=-1, n_iter=10)
 grid_search.fit(X_train, y_train)
+end_time = time.time()
+
+print(f"Tiden det tog at køre koden: {end_time - start_time:.2f} sekunder")
+
 print(f"Best parameters: {grid_search.best_params_}")
 print(f"Best cross-validation accuracy: {grid_search.best_score_:.5f}")
+
+
 
 # Evaluering på testdata med de bedste parametre
 best_model = grid_search.best_estimator_
@@ -94,8 +103,6 @@ plt.title(f"Confusion Matrix - Random Forest with best n_estimators={best_n_esti
 plt.show()
 
 # Koden der skal måle tiden går her (hele scriptet)
-end_time = time.time()
-print(f"Tiden det tog at køre koden: {end_time - start_time:.2f} sekunder")
 
 # https://medium.com/@Doug-Creates/plotting-scikit-learn-classification-report-for-analysis-0229447fe232
 def plot_classification_report_with_support(report):

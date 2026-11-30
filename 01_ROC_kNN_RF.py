@@ -47,7 +47,7 @@ print(f"Træning: {len(y_train)} | Test: {len(y_test)}", flush=True)
 def opret_knn():
     return Pipeline([
         ("imputer", IterativeImputer(initial_strategy="median", add_indicator=True,
-                                      random_state=43)),
+                                      random_state=42)),
         ("scaler", RobustScaler()),
         ("knn", KNeighborsClassifier(n_neighbors=79, weights="distance", p=2))
     ])

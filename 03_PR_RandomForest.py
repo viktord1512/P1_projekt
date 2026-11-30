@@ -44,13 +44,6 @@ print(f"Træning: {len(y_train)} | Test: {len(y_test)}", flush=True)
 # kNN: GridSearchCV gav k=79, distance, p=2, RobustScaler, IterativeImputer.
 # RF: RandomizedSearchCV + GridSearchCV gav 400 træer, leaf=12, split=13, entropy.
 
-def opret_knn():
-    return Pipeline([
-        ("imputer", IterativeImputer(initial_strategy="median", add_indicator=True,
-                                      random_state=43)),
-        ("scaler", RobustScaler()),
-        ("knn", KNeighborsClassifier(n_neighbors=79, weights="distance", p=2))
-    ])
 
 def opret_rf():
     return Pipeline([

@@ -7,9 +7,13 @@ from sklearn.experimental import enable_iterative_imputer
 from sklearn.impute import SimpleImputer, IterativeImputer
 from sklearn.model_selection import GridSearchCV, train_test_split, RandomizedSearchCV # til opdeling af datasæt i trænings- og testdata
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler, RobustScaler # til one-hot encoding og standardisering af features
+from sklearn.preprocessing import OneHotEncoder
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix # til evaluering af modelens præstation og beregning af confusion matrix
 import time
+
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+"DU ER DET RETTE STED :)"
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 
 
 # lav en timer der viser tiden det tager at køre koden
@@ -52,7 +56,7 @@ Rf_pipe = Pipeline([
 params = [{
         "imputer": [SimpleImputer(strategy="median", add_indicator=True),
                 IterativeImputer(initial_strategy="median", add_indicator=True,
-                                 random_state=43)],
+                                 random_state=42)],
         'rf__n_estimators': list(range(100, 1001, 100)),
         'rf__min_samples_leaf': list(range(1, 21, 1)),
         'rf__min_samples_split': list(range(2, 41, 1)),
@@ -88,6 +92,10 @@ params_fine_tune = [{
 }]
 grid_search_fine = GridSearchCV(Rf_pipe, params_fine_tune, cv=5, scoring='accuracy', n_jobs=-1)
 grid_search_fine.fit(X_train, y_train)
+
+end_time = time.time()
+print(f"Tiden det tog at køre koden: {end_time - start_time:.2f} sekunder")
+
 print(f"Best parameters after fine-tuning: {grid_search_fine.best_params_}")
 print(f"Best cross-validation accuracy after fine-tuning: {grid_search_fine.best_score_:.5f}")
 print("\n")
@@ -138,9 +146,6 @@ axes[1].set_title(f"Confusion Matrix (procent) - Random Forest, n_estimators={be
 plt.tight_layout()
 plt.show()
 
-# Koden der skal måle tiden går her (hele scriptet)
-end_time = time.time()
-print(f"Tiden det tog at køre koden: {end_time - start_time:.2f} sekunder")
 
 # https://medium.com/@Doug-Creates/plotting-scikit-learn-classification-report-for-analysis-0229447fe232
 def plot_classification_report_with_support(report):
