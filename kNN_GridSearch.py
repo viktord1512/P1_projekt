@@ -5,6 +5,7 @@ import pandas as pd # til håndtering af datasæt som DataFrame, hvor dataframes
 import numpy as np # til numeriske operationer og array-manipulationer, hvor arrays bruges til at gemme og manipulere data effektivt
 from sklearn.neighbors import KNeighborsClassifier # til kNN-klassifikation
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+from sklearn.decomposition import PCA # hjælper med at visualisere vores 11 dimensioner til 2D
 from sklearn.preprocessing import OneHotEncoder, RobustScaler, StandardScaler, Normalizer, MinMaxScaler
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.pipeline import Pipeline
@@ -53,18 +54,19 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 # Pipeline for kNN med RobustScaler og GridSearchCV
 knn_pipe = Pipeline([
-    ("imputer", None),
-    ('scaler', None),
+    #('imputer', SimpleImputer(strategy="median", add_indicator=True)),
+    ("imputer", IterativeImputer()),
+    ('scaler', StandardScaler()),
     ('knn', KNeighborsClassifier())
 ])
-last_k = 100
+last_k = 80
 params = [{'knn__n_neighbors': list(range(1, last_k+1, 2)),
          'knn__weights': ['uniform', 'distance'],
          'knn__p': [1, 2],
          'scaler': [StandardScaler(), RobustScaler()],
          "imputer": [SimpleImputer(strategy="median", add_indicator=True),
                      IterativeImputer(initial_strategy="median", add_indicator=True,
-                                      random_state=42)]
+                                      random_state=43)]
 }]
 
 
@@ -73,7 +75,6 @@ print("Starting grid search...")
 grid_search = GridSearchCV(knn_pipe, params, cv=5, scoring='accuracy', n_jobs=-1)
 grid_search.fit(X_train, y_train)
 
-print(f"Køretid: {time() - start_time:.2f} sekunder")
 
 # Evaluering på testdata med de bedste parametre
 best_model = grid_search.best_estimator_
@@ -179,3 +180,6 @@ def plot_classification_report_with_support(report):
     plt.show()
 
 plot_classification_report_with_support(class_report)
+
+
+print(f"Køretid: {time() - start_time:.2f} sekunder")
