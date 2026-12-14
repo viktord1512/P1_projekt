@@ -72,7 +72,8 @@ params = [{'knn__n_neighbors': list(range(1, last_k+1, 2)),
 
 # Udfør grid search for at finde de bedste hyperparametre for kNN
 print("Starting grid search...")
-grid_search = GridSearchCV(knn_pipe, params, cv=5, scoring='accuracy', n_jobs=-1)
+grid_search = GridSearchCV(knn_pipe, params, cv=5, scoring='accuracy', n_jobs=-1,
+                           return_train_score=True)
 grid_search.fit(X_train, y_train)
 
 
@@ -157,6 +158,32 @@ cv_results = pd.DataFrame(
     grid_search.cv_results_)
 cv_results.sort_values(by='mean_test_score', ascending=False, inplace=True)
 print(cv_results)
+
+# Sammenlign trænings- og valideringsscore for at vurdere overfitting.
+# For hvert k vises konfigurationen med den højeste valideringsscore.
+cv_results['n_neighbors'] = cv_results['params'].apply(
+    lambda candidate: candidate['knn__n_neighbors'])
+best_by_k = cv_results.loc[
+    cv_results.groupby('n_neighbors')['mean_test_score'].idxmax()
+].sort_values('n_neighbors')
+
+plt.figure(figsize=(10, 6))
+plt.plot(best_by_k['n_neighbors'], best_by_k['mean_train_score'],
+         marker='o', label='Træningsscore')
+plt.plot(best_by_k['n_neighbors'], best_by_k['mean_test_score'],
+         marker='o', label='Valideringsscore (5-fold CV)')
+plt.fill_between(best_by_k['n_neighbors'], best_by_k['mean_test_score'],
+                 best_by_k['mean_train_score'], alpha=0.15,
+                 label='Scoreforskel (muligt overfit)')
+plt.xlabel('Antal naboer (k)')
+plt.ylabel('Accuracy')
+plt.title('kNN: træningsscore vs. valideringsscore')
+plt.ylim(0, 1.05)
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.tight_layout()
+plt.show()
+
 print("Classification Report:")
 class_report = classification_report(y_test, y_pred_best, output_dict=True)
 
@@ -184,3 +211,4 @@ plot_classification_report_with_support(class_report)
 
 
 print(f"Køretid: {time() - start_time:.2f} sekunder")
+

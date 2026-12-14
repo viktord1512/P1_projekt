@@ -12,6 +12,11 @@ from sklearn.pipeline import Pipeline
 from sklearn.experimental import enable_iterative_imputer
 from sklearn.impute import SimpleImputer, IterativeImputer
 
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+"FORÆLDET, KIG PÅ kNN_GridSearch_CvResults.py"
+"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+
+
 # lav en timer der viser tiden det tager at køre koden
 start_time = time()
 

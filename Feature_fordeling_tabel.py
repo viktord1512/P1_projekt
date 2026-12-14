@@ -8,11 +8,26 @@ RANDOM_SEED = 42
 STRATIFY = True      # samme klassefordeling i train og test
 # ===========================
 
+# Tallene refererer til kolonnerne i den originale heart.csv
+ORIGINAL_KOLONNER = [
+    "Age", "Sex", "ChestPainType", "RestingBP", "Cholesterol", "FastingBS",
+    "RestingECG", "MaxHR", "ExerciseAngina", "Oldpeak", "ST_Slope", "HeartDisease",
+]
+numeric_features = [0, 3, 4, 5]
+nonnumeric_features = [1, 2, 8]
+
 mappe = Path(__file__).parent
-dataset = pd.read_csv(mappe / "heart_behandlet_gridSearch.csv")
+dataset = pd.read_csv(mappe / "heart.csv")
 
 # Fjern den gamle split-kolonne, så alle rækker er samlet igen
 dataset = dataset.drop(columns="split", errors="ignore")
+
+# One-hot-encode de ikke-numeriske features (Sex_F, Sex_M, ChestPainType_ASY osv.)
+# Kun kolonner, der stadig er tekst i filen, encodes (er de allerede encodet, springes de over)
+ikke_numeriske_navne = [ORIGINAL_KOLONNER[i] for i in nonnumeric_features]
+at_encode = [navn for navn in ikke_numeriske_navne if navn in dataset.columns]
+if at_encode:
+    dataset = pd.get_dummies(dataset, columns=at_encode, dtype=int)
 
 # Nyt split med dine egne indstillinger
 train, test = train_test_split(
@@ -22,20 +37,10 @@ train, test = train_test_split(
     stratify=dataset["HeartDisease"] if STRATIFY else None,
 )
 
-# HeartDisease er target og skal ikke med i feature-tabellen
-train = train.drop(columns="HeartDisease")
-test = test.drop(columns="HeartDisease")
+# HeartDisease beholdes, så labelens fordeling også vises i tabellen.
 
 print(f"Test size: {TEST_SIZE}, seed: {RANDOM_SEED}")
 print(f"Train: {len(train)}, Test: {len(test)} ({len(test) / len(dataset):.1%} test)")
-
-# Tallene refererer til kolonnerne i den originale heart.csv
-ORIGINAL_KOLONNER = [
-    "Age", "Sex", "ChestPainType", "RestingBP", "Cholesterol", "FastingBS",
-    "RestingECG", "MaxHR", "ExerciseAngina", "Oldpeak", "ST_Slope", "HeartDisease",
-]
-numeric_features = [0, 3, 4, 5]
-nonnumeric_features = [1, 2, 8]
 
 
 def find_kolonner(train, test, numeric_features, nonnumeric_features):
@@ -49,8 +54,15 @@ def find_kolonner(train, test, numeric_features, nonnumeric_features):
     samlet = pd.concat([train, test])
 
     for i in nonnumeric_features:
-        dummies = [c for c in samlet.columns if c.startswith(ORIGINAL_KOLONNER[i] + "_")]
-        kolonner += dummies
+        navn = ORIGINAL_KOLONNER[i]
+        dummies = [c for c in samlet.columns if c.startswith(navn + "_")]
+        if dummies:
+            kolonner += dummies
+        elif navn in samlet.columns:   # fallback: kolonnen er allerede tal-kodet
+            kolonner.append(navn)
+        else:
+            print(f"Advarsel: ingen kolonner fundet for {navn}")
+    kolonner.append("HeartDisease")
     return kolonner
 
 

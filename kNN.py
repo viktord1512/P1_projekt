@@ -12,7 +12,7 @@ from sklearn.preprocessing import OneHotEncoder # til one-hot encoding af katego
 
 
 "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-"FORÆLDET, KIG PÅ kNN_GridSearch.py"
+"FORÆLDET, KIG PÅ kNN_GridSearch_CvResults.py"
 "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 
 # Indlæs heart-datasættet
