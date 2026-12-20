@@ -16,7 +16,7 @@ from sklearn.preprocessing import OneHotEncoder # til one-hot encoding af katego
 "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
 
 # Indlæs heart-datasættet
-heart = pd.read_csv("heart.csv")
+heart = pd.read_csv("../1Vigtige_model_filer/heart.csv")
 
 # Tager alle nuller i cholesterol (og i resting BP, men der er legit kun et sted hvor der er 0) og laver dem om til NaN'er.
 # de skal være NaN og ikke 0 fordi 0-værdier kan faktisk være legit i nogle kolonner (som FastingBS og OldPeak), og dem vil vi ikke impute på
@@ -145,7 +145,7 @@ big_data.to_csv("heart_behandlet.csv", index=False)
 
 
 # sammenligning af scaling metoder via grafer
-heart = pd.read_csv("heart.csv")
+heart = pd.read_csv("../1Vigtige_model_filer/heart.csv")
 heart["Cholesterol"] = heart["Cholesterol"].replace(0, np.nan)
 heart["RestingBP"] = heart["RestingBP"].replace(0, np.nan)
 

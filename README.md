@@ -1,3 +1,3 @@
-# DAKI P1 Projekt: Klassificering (2026)
-#### Af Emma, Emad, Viktor, Martin og Malik
+# MODELLERNE ER I 1Vigtige_model_filer
+### ALT ANDET ER GAMMELT ELLER TIL VISUALISERING
 

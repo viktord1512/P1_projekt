@@ -13,7 +13,7 @@ import time
 from sklearn.linear_model import LogisticRegression
 from sklearn.feature_selection import SequentialFeatureSelector
 
-heart = pd.read_csv("heart.csv")
+heart = pd.read_csv("../1Vigtige_model_filer/heart.csv")
 
 heart["Cholesterol"] = heart["Cholesterol"].replace(0,np.nan)
 heart["RestingBP"] = heart["RestingBP"].replace(0,np.nan)

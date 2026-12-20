@@ -1,0 +1,6 @@
+matplotlib
+seaborn
+pandas
+numpy
+scikit-learn
+# hvis iterativeimputer geeker så downgrade scikit (vi brugte 1.9.1) eller tjek dokumentation for ny løsning/implementation

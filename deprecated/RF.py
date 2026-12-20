@@ -17,7 +17,7 @@ import time
 start_time = time.time()
 
 # Indlæs heart-datasættet
-heart = pd.read_csv("heart.csv")
+heart = pd.read_csv("../1Vigtige_model_filer/heart.csv")
 
 # Onehot encoding for kategoriske features
 # nonnumeric_features = [1, 2, 6, 8, 10]

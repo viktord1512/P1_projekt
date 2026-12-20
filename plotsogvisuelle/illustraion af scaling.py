@@ -8,7 +8,7 @@ from sklearn.preprocessing import (
 
 plt.style.use("ggplot")
 
-heart = pd.read_csv("heart.csv")
+heart = pd.read_csv("../1Vigtige_model_filer/heart.csv")
 
 categorical_cols = ["Sex", "ChestPainType", "ExerciseAngina"]
 numeric_cols = ["Age", "RestingBP", "Cholesterol"]
